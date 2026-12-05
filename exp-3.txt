@@ -1,0 +1,36 @@
+USE Gadgets;
+
+#slice 
+SELECT *
+FROM Fact_Sales
+JOIN Dim_Location USING(Location_ID)
+WHERE Region='West';
+
+#dice
+SELECT *
+FROM Fact_Sales
+JOIN Dim_Location USING(Location_ID)
+JOIN Dim_Product USING(Product_ID)
+WHERE Region='West'
+AND Product_Name='Laptop';
+
+#roll up
+SELECT Region, SUM(Sales_Amount)
+FROM Fact_Sales
+JOIN Dim_Location USING(Location_ID)
+GROUP BY Region WITH ROLLUP;
+
+#drill down 
+SELECT Region, City, SUM(Sales_Amount)
+FROM Fact_Sales
+JOIN Dim_Location USING(Location_ID)
+GROUP BY Region, City;
+
+#pivot 
+SELECT Product_Name,
+SUM(IF(Region='West',Sales_Amount,0)) AS West,
+SUM(IF(Region='North',Sales_Amount,0)) AS North
+FROM Fact_Sales
+JOIN Dim_Location USING(Location_ID)
+JOIN Dim_Product USING(Product_ID)
+GROUP BY Product_Name; 

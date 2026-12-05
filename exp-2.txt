@@ -1,0 +1,85 @@
+#comments
+CREATE DATABASE Gadgets;
+USE Gadgets;
+
+CREATE TABLE Dim_Product (
+    Product_ID INT PRIMARY KEY,
+    Product_Name VARCHAR(30)
+);
+
+CREATE TABLE Dim_Customer (
+    Customer_ID INT PRIMARY KEY,
+    Customer_Name VARCHAR(30)
+);
+
+CREATE TABLE Dim_Time (
+    Time_ID INT PRIMARY KEY,
+    Month VARCHAR(20),
+    Year INT
+);
+
+CREATE TABLE Dim_Location (
+    Location_ID INT PRIMARY KEY,
+    City VARCHAR(30),
+    Region VARCHAR(30)
+);
+
+CREATE TABLE Fact_Sales (
+    Sales_ID INT PRIMARY KEY,
+    Product_ID INT,
+    Customer_ID INT,
+    Time_ID INT,
+    Location_ID INT,
+    Quantity INT,
+    Sales_Amount INT,
+
+    FOREIGN KEY(Product_ID)
+    REFERENCES Dim_Product(Product_ID),
+
+    FOREIGN KEY(Customer_ID)
+    REFERENCES Dim_Customer(Customer_ID),
+
+    FOREIGN KEY(Time_ID)
+    REFERENCES Dim_Time(Time_ID),
+
+    FOREIGN KEY(Location_ID)
+    REFERENCES Dim_Location(Location_ID)
+);
+
+INSERT INTO Dim_Product VALUES
+(1,'Laptop'),(2,'Phone');
+
+INSERT INTO Dim_Customer VALUES
+(1,'A'),(2,'B');
+
+INSERT INTO Dim_Time VALUES
+(1,'January',2026),
+(2,'February',2026);
+
+INSERT INTO Dim_Location VALUES
+(1,'Mumbai','West'),
+(2,'Pune','West'),
+(3,'Delhi','North');
+
+INSERT INTO Fact_Sales VALUES
+(1,1,1,1,1,1,100),
+(2,2,2,1,2,1,200),
+(3,1,1,2,3,1,300),
+(4,2,2,2,1,2,400);
+
+SHOW TABLES;
+DESC Fact_Sales;
+
+SELECT * FROM Dim_Product;
+SELECT * FROM Dim_Customer;
+SELECT * FROM Dim_Time;
+SELECT * FROM Dim_Location;
+SELECT * FROM Fact_Sales;
+SELECT *
+FROM Fact_Sales
+JOIN Dim_Product USING(Product_ID)
+JOIN Dim_Customer USING(Customer_ID)
+JOIN Dim_Time USING(Time_ID)
+JOIN Dim_Location USING(Location_ID);
+
+

@@ -1,0 +1,83 @@
+erDiagram
+    FACT_SALES {
+        int Sales_ID PK
+        int Product_ID FK
+        int Customer_ID FK
+        int Time_ID FK
+        int Location_ID FK
+        int Quantity
+        decimal Sales_Amount
+        decimal Discount
+        decimal Profit
+    }
+
+    DIM_PRODUCT {
+        int Product_ID PK
+        string Product_Name
+        int Brand_ID FK
+        int Category_ID FK
+    }
+
+    DIM_BRAND {
+        int Brand_ID PK
+        string Brand_Name
+    }
+
+    DIM_CATEGORY {
+        int Category_ID PK
+        string Category_Name
+    }
+
+    DIM_CUSTOMER {
+        int Customer_ID PK
+        string Customer_Name
+        string Gender
+        int Age
+    }
+
+    DIM_TIME {
+        int Time_ID PK
+        date Date
+        int Month_ID FK
+        string Quarter
+        int Year
+    }
+
+    DIM_MONTH {
+        int Month_ID PK
+        string Month_Name
+    }
+
+    DIM_LOCATION {
+        int Location_ID PK
+        int City_ID FK
+    }
+
+    DIM_CITY {
+        int City_ID PK
+        string City_Name
+        int State_ID FK
+    }
+
+    DIM_STATE {
+        int State_ID PK
+        string State_Name
+        int Country_ID FK
+    }
+
+    DIM_COUNTRY {
+        int Country_ID PK
+        string Country_Name
+    }
+
+    DIM_PRODUCT ||--o{ FACT_SALES : Product_ID
+    DIM_CUSTOMER ||--o{ FACT_SALES : Customer_ID
+    DIM_TIME ||--o{ FACT_SALES : Time_ID
+    DIM_LOCATION ||--o{ FACT_SALES : Location_ID
+
+    DIM_BRAND ||--o{ DIM_PRODUCT : Brand_ID
+    DIM_CATEGORY ||--o{ DIM_PRODUCT : Category_ID
+    DIM_MONTH ||--o{ DIM_TIME : Month_ID
+    DIM_CITY ||--o{ DIM_LOCATION : City_ID
+    DIM_STATE ||--o{ DIM_CITY : State_ID
+    DIM_COUNTRY ||--o{ DIM_STATE : Country_ID

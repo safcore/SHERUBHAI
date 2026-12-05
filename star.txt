@@ -1,0 +1,46 @@
+erDiagram
+    FACT_SALES {
+        int Sales_ID PK
+        int Product_ID FK
+        int Customer_ID FK
+        int Time_ID FK
+        int Location_ID FK
+        int Quantity
+        decimal Sales_Amount
+        decimal Discount
+        decimal Profit
+    }
+
+    DIM_PRODUCT {
+        int Product_ID PK
+        string Product_Name
+        string Category
+        string Brand
+    }
+
+    DIM_CUSTOMER {
+        int Customer_ID PK
+        string Customer_Name
+        string Gender
+        int Age
+    }
+
+    DIM_TIME {
+        int Time_ID PK
+        date Date
+        string Month
+        string Quarter
+        int Year
+    }
+
+    DIM_LOCATION {
+        int Location_ID PK
+        string City
+        string State
+        string Region
+    }
+
+    DIM_PRODUCT ||--o{ FACT_SALES : Product_ID
+    DIM_CUSTOMER ||--o{ FACT_SALES : Customer_ID
+    DIM_TIME ||--o{ FACT_SALES : Time_ID
+    DIM_LOCATION ||--o{ FACT_SALES : Location_ID
